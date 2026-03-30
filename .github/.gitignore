@@ -1,0 +1,16 @@
+# Dependencies
+/node_modules
+
+# Cypress - Test Results & Videos
+/cypress/videos/
+/cypress/screenshots/
+/cypress/reports/
+
+# Cypress - Environment-specific configuration
+# This file might contain sensitive keys or passwords
+cypress.env.json
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
