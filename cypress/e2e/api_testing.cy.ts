@@ -1,18 +1,10 @@
 describe('Practice Software Testing API', () => {
-    let apiBaseUrl: string;
-
-    before(() => {
-        // Load the API base URL from the urls.json fixture
-        cy.fixture('urls').then((urls) => {
-            apiBaseUrl = urls.practiceApi;
-        });
-    });
-
     context('Products Endpoint', () => {
         it('GET /products - should return a list of products', () => {
             cy.request({
                 method: 'GET',
-                url: `${apiBaseUrl}/products`
+                // Use the environment variable from cypress.config.ts
+                url: `${Cypress.config('practiceApi')}/products`
             }).then((response) => {
                 // Assert the status code is 200 (OK)
                 expect(response.status).to.eq(200);

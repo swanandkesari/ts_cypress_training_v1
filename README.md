@@ -1,4 +1,4 @@
-# Cypress Testing Skill
+# Cypress Testing Framework
 
 This document serves as a comprehensive guide to the Cypress automation skills, patterns, and best practices implemented in this project. It covers core concepts, advanced techniques, and specific examples from the DemoQA website, designed to aid in learning and maintaining consistent test development.
 
@@ -7,8 +7,8 @@ This document serves as a comprehensive guide to the Cypress automation skills, 
 To quickly get started with Cypress in this project:
 
 1.  **Ensure Dependencies**: Run `npm install` to install all required Cypress packages and plugins.
-2.  **Open Cypress**: Run `npx cypress open` to launch the Cypress Test Runner.
-3.  **Run Tests**: Select an E2E spec file (e.g., `demoQA_interaction.cy.ts`) to run the tests in your browser.
+2.  **Open Cypress**: Run `npm run cy:open` to launch the Cypress Test Runner.
+3.  **Run Tests**: Select an E2E spec file (e.g., `products_api.cy.ts`) to run the tests in your browser.
 
 ## Project Structure
 
@@ -16,14 +16,17 @@ This project follows a well-defined structure to organize Cypress tests, page ob
 
 ```text
 .
-├── cypress.config.js             # Cypress configuration (e.g., baseUrl, supportFile)
-├── cypress/e2e/                  # Test files (*.cy.ts) - Contains the actual test scenarios.
-├── cypress/pages/                # Page Object Models (POMs) - Encapsulates page-specific locators and actions.
-├── cypress/fixtures/             # Test Fixtures - Stores reusable test data (JSON, CSV, etc.).
-├── cypress/support/              # Support Files - Global configurations, custom commands, and utility functions.
-│   ├── commands.ts               # Custom Cypress commands (e.g., login, data setup).
-│   └── e2e.ts                    # Entry point for global support files.
-└── skills.md                     # Overall skill reference and guidelines (project root).
+├── cypress.config.ts             # Main Cypress configuration (baseUrl, public config)
+├── cypress.env.json              # Git-ignored file for sensitive data (passwords, API keys).
+├── cypress/
+│   ├── e2e/                      # Test files (*.cy.ts)
+│   ├── pages/                    # Page Object Models (POMs) for UI testing
+│   ├── services/                 # Service Object Models for API testing
+│   ├── fixtures/                 # Static test data (e.g., user profiles, product data).
+│   └── support/                  # Global configurations and custom commands
+│       ├── commands.ts           # Custom Cypress commands (e.g., login)
+│       └── e2e.ts                # Entry point for global support files
+└── README.md                     # This documentation file.
 ```
 
 ## Key Concepts Explained

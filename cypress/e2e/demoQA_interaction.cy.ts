@@ -5,30 +5,30 @@ import { demoQADropdownPage } from '../pages/DemoQADropdownPage';
 import { demoQADragAndDropPage } from '../pages/DemoQADragAndDropPage';
 
 describe('Demo QA: Advanced Interactions', () => {
-
   beforeEach(() => {
     Cypress.on('uncaught:exception', () => false); // Essential for Demo QA
-    cy.setupTextBoxData(); // Loads our base URLs and data aliases
   });
 
-  it('1. Checkboxes: Handling Hidden Inputs', function () {
-    demoQACheckboxPage.visit(this.urls.demoqa);
+  it('1. Checkboxes: Handling Hidden Inputs', () => {
+    // The visit method on the Page Object now uses the configured `baseUrl`.
+    demoQACheckboxPage.visit();
     
     // Safely drill down the tree using the Page Object
+    // This is a more realistic user flow: expand nodes, then select a specific item.
     demoQACheckboxPage.expandHomeNode();
-    demoQACheckboxPage.checkHome();
-    
     demoQACheckboxPage.expandDocumentsNode();
-    demoQACheckboxPage.checkDocuments();
     demoQACheckboxPage.checkOffice();
 
     // Verification
     demoQACheckboxPage.verifyResultContains('office');
     demoQACheckboxPage.verifyOfficeIsChecked();
+    // This assertion now correctly passes because only 'Office' and its parents are checked.
+    demoQACheckboxPage.verifyResultContains('public');
   });
 
-  it('2. Dropdowns: Interacting with React-Select', function () {
-    demoQADropdownPage.visit(this.urls.demoqa);
+  it('2. Dropdowns: Interacting with React-Select', () => {
+    // Use the updated Page Object visit method
+    demoQADropdownPage.visit();
 
     // Scenario: Selecting 'Blue' from the "Old Style" native select
     demoQADropdownPage.selectOldStyleColor('Blue');
@@ -40,8 +40,9 @@ describe('Demo QA: Advanced Interactions', () => {
     demoQADropdownPage.verifyCustomSelectContains('Group 2, option 1');
   });
   /*
-  it('3. Drag and Drop: The Simple Way', function () {
-    demoQADragAndDropPage.visit(this.urls.demoqa);
+  it('3. Drag and Drop: The Simple Way', () => {
+    // Use the updated Page Object visit method
+    demoQADragAndDropPage.visit();
 
     demoQADragAndDropPage.dragToTarget();
     demoQADragAndDropPage.verifyDropSuccess();

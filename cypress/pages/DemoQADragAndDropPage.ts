@@ -7,8 +7,9 @@ export class DemoQADragAndDropPage {
     private get droppable() { return cy.get(this.droppableSelector); }
 
     // Navigation
-    visit(baseUrl: string) {
-        cy.visit(`${baseUrl}/droppable`);
+    visit() {
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/droppable');
     }
 
    // Actions

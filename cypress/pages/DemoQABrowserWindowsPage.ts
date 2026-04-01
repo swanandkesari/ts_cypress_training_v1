@@ -10,11 +10,13 @@ class DemoQABrowserWindowsPage {
 
     // Actions
     visitAlerts() {
-        cy.visit('https://demoqa.com/alerts');
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/alerts');
     }
 
     visitBrowserWindows() {
-        cy.visit('https://demoqa.com/browser-windows');
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/browser-windows');
     }
     clickConfirmButton() {
         this.confirmButton.click();

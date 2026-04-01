@@ -11,7 +11,7 @@ class DemoQAPracticeFormPage {
 
     // Actions
     visit() {
-        cy.visit('https://demoqa.com/automation-practice-form');
+        cy.visit('/automation-practice-form');
     }
 
     typeFirstName(firstName: string) {

@@ -10,7 +10,8 @@ class DemoQAWebTablesPage {
 
     // Actions
     visit() {
-        cy.visit('https://demoqa.com/webtables');
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/webtables');
     }
 
     //Navigate the table

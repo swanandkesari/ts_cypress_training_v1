@@ -2,20 +2,22 @@
 
 declare namespace Cypress {
   interface Chainable<Subject = any> {
-    orangeHRMLogin(username, password): Chainable<void>;
+    orangeHRMLogin(): Chainable<void>;
     assertAndAcceptConfirm(expectedText: string): Chainable<void>;
     getAuthToken(email, password): Chainable<string>;
-    setupTextBoxData(): Chainable<void>;
+  }
+
+  // Add the custom public config options to the Cypress config interface
+  interface ConfigOptions {
+    stagingUrl: string;
+    practiceApi: string;
+    orangeHrm: string;
   }
 }
 
 declare global {
   namespace Mocha {
     interface Context {
-      urls: {
-        demoqa: string;
-        staging: string;
-      };
       userData: {
         firstName: string;
         lastName: string;

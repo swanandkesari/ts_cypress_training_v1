@@ -8,8 +8,9 @@ export class DemoQACheckboxPage {
     private get resultOutput() { return cy.get('#result'); }
 
     // Navigation
-    visit(baseUrl: string) {
-        cy.visit(`${baseUrl}/checkbox`);
+    visit() {
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/checkbox');
     }
 
     // Actions
@@ -29,7 +30,7 @@ export class DemoQACheckboxPage {
     }
 
    checkOffice() {
-        this.officeCheckbox.click().as('officeCheckbox');
+        this.officeCheckbox.click();
     }
 
     // Assertions
@@ -39,7 +40,7 @@ export class DemoQACheckboxPage {
 
 
     verifyOfficeIsChecked() {
-        cy.get('@officeCheckbox').should('have.class', 'rc-tree-checkbox-checked');
+        this.officeCheckbox.should('have.class', 'rc-tree-checkbox-checked');
     }
 }
 

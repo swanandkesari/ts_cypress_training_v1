@@ -4,8 +4,9 @@ export class DemoQADropdownPage {
     private get customSelectContainer() { return cy.get('#withOptGroup'); }
 
     // Navigation
-    visit(baseUrl: string) {
-        cy.visit(`${baseUrl}/select-menu`);
+    visit() {
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/select-menu');
     }
 
    // Actions

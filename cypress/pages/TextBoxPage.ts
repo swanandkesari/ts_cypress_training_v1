@@ -8,8 +8,9 @@ export class TextBoxPage {
     private get outputArea() { return cy.get('#output'); }
 
     // Navigation using dynamic baseUrl passed from tests
-    visit(baseUrl: string) {
-        cy.visit(`${baseUrl}/text-box`);
+    visit() {
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/text-box');
     }
 
     // Actions

@@ -11,7 +11,8 @@ export class DemoQAAlertsPage {
 
     // Navigation
     visit() {
-        cy.visit('https://demoqa.com/alerts');
+        // This now relies on the `baseUrl` set in cypress.config.ts
+        cy.visit('/alerts');
     }
 
     // Actions

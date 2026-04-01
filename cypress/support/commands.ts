@@ -3,22 +3,20 @@ import '@4tw/cypress-drag-drop';
 
 console.log('Loading cypress/support/commands.ts and registering custom commands');
 // Define the custom command
-Cypress.Commands.add('setupTextBoxData', () => {
-    // Load the fixtures and assign them to aliases using .as()
-    // This allows access via `this.urls` and `this.userData` in tests
-    cy.fixture('urls').as('urls');
-    cy.fixture('userData').as('userData');
-});
-
 /**
  * A reusable command to log into the OrangeHRM application.
  * @param username The username to use for login.
  * @param password The password to use for login.
  */
-Cypress.Commands.add('orangeHRMLogin', (username, password) => {
-    cy.get('input[name="username"]').type(username);
-    cy.get('input[name="password"]').type(password);
-    cy.get('button[type="submit"]').click();
+Cypress.Commands.add('orangeHRMLogin', () => {
+    // Access sensitive values asynchronously using cy.env()
+    cy.env('orangeHrmUsername').then(username => {
+        cy.env('orangeHrmPassword').then(password => {
+            cy.get('input[name="username"]').type(username, { log: false });
+            cy.get('input[name="password"]').type(password, { log: false });
+            cy.get('button[type="submit"]').click();
+        });
+    });
 });
 
 /**
@@ -41,7 +39,8 @@ Cypress.Commands.add('assertAndAcceptConfirm', (expectedText) => {
 Cypress.Commands.add('getAuthToken', (email, password) => {
     return cy.request({
         method: 'POST',
-        url: 'https://api.practicesoftwaretesting.com/auth/login',
+        // Use Cypress.config() for public configuration values
+        url: `${Cypress.config('practiceApi')}/auth/login`,
         body: { email, password }
     }).its('body.access_token');
 });
